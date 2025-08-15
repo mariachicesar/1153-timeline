@@ -18,7 +18,7 @@ import PaidIcon from "@mui/icons-material/Paid";
 import CallIcon from "@mui/icons-material/Call";
 import EmailIcon from "@mui/icons-material/Email";
 import React, { useState } from "react";
-import DangerousIcon from '@mui/icons-material/Dangerous';
+import DangerousIcon from "@mui/icons-material/Dangerous";
 
 const mockData = {
   timeline: [
@@ -247,8 +247,6 @@ const extraDocumentation = [
   },
 ];
 
-
-
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalImages, setModalImages] = useState([]);
@@ -313,13 +311,14 @@ export default function Home() {
           </div>
         </div>
       </header>
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <div className="space-y-4">
-          <h2 className="text-xl font-bold">
+
+      <main className="flex flex-col mb-28 gap-12 row-start-2 w-full max-w-4xl mx-auto items-center sm:items-stretch">
+        <div className="space-y-2 bg-white/80 rounded-lg shadow p-6 mb-2 flex flex-col items-center sm:items-start">
+          <h2 className="text-2xl font-bold text-gray-800 mb-1 text-center sm:text-left">
             Parted with Property Manager Dre #01843068
           </h2>
           <button
-            className="bg-blue-500 text-white px-4 py-2 rounded mt-2"
+            className="bg-blue-600 hover:bg-blue-700 transition text-white px-5 py-2 rounded-lg font-semibold shadow mt-1"
             onClick={() => {
               setModalImages(extraDocumentation);
               setModalTitle("Extra Documentation");
@@ -329,47 +328,66 @@ export default function Home() {
             View Documentation
           </button>
         </div>
-        <Timeline position="alternate">
-          {mockData.timeline.map((item, index) => (
-            <TimelineItem key={index}>
-              <TimelineOppositeContent
-                sx={{ m: "auto 0" }}
-                align="right"
-                variant="body2"
-                color="text.secondary"
-              >
-                {item.time}
-              </TimelineOppositeContent>
-              <TimelineSeparator>
-                <TimelineConnector />
-                <TimelineDot color={item.color}>{item.icon}</TimelineDot>
-                <TimelineConnector />
-              </TimelineSeparator>
-              <TimelineContent sx={{ py: "12px", px: 2 }}>
-                <Typography variant="h6" component="span">
-                  {item.title}
-                </Typography>
-                <Typography>{item.description}</Typography>
-                {item.images && item.images.length > 0 && (
-                  <button
-                    className="bg-blue-500 text-white px-4 py-2 rounded mr-2"
-                    onClick={() => handleOpenModal(item, "images")}
+        <div className="bg-white/80 rounded-lg shadow p-4">
+          <Timeline position="alternate">
+            {mockData.timeline.map((item, index) => (
+              <TimelineItem key={index}>
+                <TimelineOppositeContent
+                  sx={{ m: "auto 0" }}
+                  align="right"
+                  variant="body2"
+                  color="text.secondary"
+                >
+                  {item.time}
+                </TimelineOppositeContent>
+                <TimelineSeparator>
+                  <TimelineConnector />
+                  <TimelineDot color={item.color}>{item.icon}</TimelineDot>
+                  <TimelineConnector />
+                </TimelineSeparator>
+                <TimelineContent sx={{ py: "12px", px: 2 }}>
+                  <Typography
+                    variant="h6"
+                    component="span"
+                    className="!font-bold !text-lg !text-gray-900"
                   >
-                    View Images
-                  </button>
-                )}
-                {item.video && item.video.length > 0 && (
-                  <button
-                    className="bg-blue-500 text-white px-4 py-2 rounded"
-                    onClick={() => handleOpenModal(item, "video")}
-                  >
-                    View Video
-                  </button>
-                )}
-              </TimelineContent>
-            </TimelineItem>
-          ))}
-        </Timeline>
+                    {item.title}
+                  </Typography>
+                  <Typography className="!text-gray-700 !mb-2">
+                    {item.description}
+                  </Typography>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {item.images && item.images.length > 0 && (
+                      <button
+                        className="bg-blue-500 hover:bg-blue-600 transition text-white px-4 py-2 rounded shadow"
+                        onClick={() => handleOpenModal(item, "images")}
+                      >
+                        View Images
+                      </button>
+                    )}
+                    {item.video && item.video.length > 0 && (
+                      <button
+                        className="bg-blue-500 hover:bg-blue-600 transition text-white px-4 py-2 rounded shadow"
+                        onClick={() => handleOpenModal(item, "video")}
+                      >
+                        View Video
+                      </button>
+                    )}
+                  </div>
+                </TimelineContent>
+              </TimelineItem>
+            ))}
+          </Timeline>
+        </div>
+        <div className="flex justify-center items-center mt-2">
+          <img
+            src="https://cesarawsassets.s3.us-west-1.amazonaws.com/4+Units.jpg"
+            alt="Timeline Image"
+            width={1400}
+            height={700}
+            className="rounded-xl shadow-2xl max-w-full h-auto object-cover border border-gray-200"
+          />
+        </div>
       </main>
 
       {/* Modal */}
